@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: calculator-service
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: calculator-service
+
+  template:
+    metadata:
+      labels:
+        app: calculator-service
+
+    spec:
+      containers:
+        - name: calculator-service
+
+          image: ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/calculator-service:1.0
+
+          ports:
+            - containerPort: 5000

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: calculator-service
+
+spec:
+  type: LoadBalancer
+
+  selector:
+    app: calculator-service
+
+  ports:
+    - port: 80
+      targetPort: 5000
